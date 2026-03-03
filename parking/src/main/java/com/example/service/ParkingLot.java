@@ -2,33 +2,32 @@ package com.example.service;
 
 import java.time.Duration;
 import java.time.LocalTime;
+import java.util.List;
 
 import com.example.model.ParkingSpot;
 import com.example.model.Ticket;
 import com.example.model.Vehicle;
-import com.example.model.VehicleType;
 import com.example.repository.ParkingSpotRepo;
 import com.example.repository.TicketRepo;
 import com.example.service.pricing.PricingStrategy;
+import com.example.service.spotselection.SpotSelectionStrategy;
 
 public class ParkingLot {
     private final ParkingSpotRepo parkingSpotRepo;
     private final TicketRepo ticketRepo;
     private final PricingStrategy pricingStrategy;
+    private final SpotSelectionStrategy spotSelectionStrategy;
 
-    public ParkingLot(ParkingSpotRepo parkingSpotRepo, TicketRepo ticketRepo,PricingStrategy pricingStrategy) {
+    public ParkingLot(ParkingSpotRepo parkingSpotRepo, TicketRepo ticketRepo,PricingStrategy pricingStrategy,SpotSelectionStrategy spotSelectionStrategy) {
         this.parkingSpotRepo = parkingSpotRepo;
         this.ticketRepo = ticketRepo;
         this.pricingStrategy = pricingStrategy;
+        this.spotSelectionStrategy=spotSelectionStrategy;
     }
 
     public ParkingSpot findParkingSpot(Vehicle vehicle){
-        for(ParkingSpot parkingSpot: parkingSpotRepo.getParkingSpots()){
-            if(parkingSpot.isFree() && parkingSpot.getVehicleType() == vehicle.getType()){
-                return parkingSpot;
-            }
-        }
-        return null;
+        List<ParkingSpot> spots = parkingSpotRepo.getParkingSpots();
+        return spotSelectionStrategy.selectSpot(spots, vehicle);
     }
 
     public Ticket generateTicket(ParkingSpot parkingSpot, Vehicle vehicle){

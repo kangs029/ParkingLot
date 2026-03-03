@@ -9,14 +9,17 @@ import com.example.repository.TicketInMemoryRepo;
 import com.example.service.ParkingLot;
 import com.example.service.pricing.FixedHourlyPricingStrategy;
 import com.example.service.pricing.PricingStrategy;
+import com.example.service.spotselection.FirstAvailableSpotSelectionStrategy;
+import com.example.service.spotselection.SpotSelectionStrategy;
 
 public class Main {
     public static void main(String[] args) {
         ParkingSpotInMemoryRepo parkingSpotRepo = new ParkingSpotInMemoryRepo();
         TicketInMemoryRepo ticketRepo = new TicketInMemoryRepo();
         PricingStrategy pricingStrategy = new FixedHourlyPricingStrategy();
+        SpotSelectionStrategy spotSelection = new FirstAvailableSpotSelectionStrategy();
         
-        ParkingLot parkingLot = new ParkingLot(parkingSpotRepo, ticketRepo, pricingStrategy);
+        ParkingLot parkingLot = new ParkingLot(parkingSpotRepo, ticketRepo, pricingStrategy, spotSelection);
 
         Vehicle v1=new Vehicle(1, VehicleType.TWO_WHEELER);
 

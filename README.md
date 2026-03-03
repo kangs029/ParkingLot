@@ -38,6 +38,7 @@ This project models a simple parking lot system focused on the **primary functio
 
 - Multiple floors and multiple entry/exit points.
 - Custom parking spot selection strategies (e.g., nearest to exit, random).
+- Custom pricing strategy
 - Payment methods (cash, card, etc.) and payment processing.
 - Persistence to an external database (current implementation is in-memory only).
 
