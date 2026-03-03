@@ -7,12 +7,16 @@ import com.example.model.VehicleType;
 import com.example.repository.ParkingSpotInMemoryRepo;
 import com.example.repository.TicketInMemoryRepo;
 import com.example.service.ParkingLot;
+import com.example.service.pricing.FixedHourlyPricingStrategy;
+import com.example.service.pricing.PricingStrategy;
 
 public class Main {
     public static void main(String[] args) {
         ParkingSpotInMemoryRepo parkingSpotRepo = new ParkingSpotInMemoryRepo();
         TicketInMemoryRepo ticketRepo = new TicketInMemoryRepo();
-        ParkingLot parkingLot = new ParkingLot(parkingSpotRepo,ticketRepo);
+        PricingStrategy pricingStrategy = new FixedHourlyPricingStrategy();
+        
+        ParkingLot parkingLot = new ParkingLot(parkingSpotRepo, ticketRepo, pricingStrategy);
 
         Vehicle v1=new Vehicle(1, VehicleType.TWO_WHEELER);
 
