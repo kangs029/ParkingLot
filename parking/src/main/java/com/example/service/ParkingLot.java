@@ -9,13 +9,17 @@ import com.example.model.Vehicle;
 import com.example.model.VehicleType;
 import com.example.repository.ParkingSpotRepo;
 import com.example.repository.TicketRepo;
+import com.example.service.pricing.PricingStrategy;
 
 public class ParkingLot {
     private final ParkingSpotRepo parkingSpotRepo;
     private final TicketRepo ticketRepo;
-    public ParkingLot(ParkingSpotRepo parkingSpotRepo, TicketRepo ticketRepo) {
-        this.parkingSpotRepo=parkingSpotRepo;
-        this.ticketRepo=ticketRepo; 
+    private final PricingStrategy pricingStrategy;
+
+    public ParkingLot(ParkingSpotRepo parkingSpotRepo, TicketRepo ticketRepo,PricingStrategy pricingStrategy) {
+        this.parkingSpotRepo = parkingSpotRepo;
+        this.ticketRepo = ticketRepo;
+        this.pricingStrategy = pricingStrategy;
     }
 
     public ParkingSpot findParkingSpot(Vehicle vehicle){
@@ -49,12 +53,7 @@ public class ParkingLot {
 
         Duration duration = Duration.between(ticket.getEntryTime(),LocalTime.now());
 
-        long minutes = duration.toMinutes();
-        long hours = minutes/60 ;
-        if(minutes % 60 != 0) hours+=1;
-        
-        double rate = getRateByVehicleType(ticket.getVehicleType());
-        return rate*hours;
+        return pricingStrategy.calculatePrice(ticket.getVehicleType(), duration);
     }
 
     public void vacateParkingSpot(int ticketId){
@@ -71,14 +70,6 @@ public class ParkingLot {
 
         parkingSpot.setFree(true);
         parkingSpotRepo.save(parkingSpotId,parkingSpot);
-    }
-
-    private double getRateByVehicleType(VehicleType vehicleType) {
-        return switch (vehicleType) {
-            case TWO_WHEELER -> 10.0;
-            case FOUR_WHEELER -> 20.0;
-            case HEAVY -> 30.0;
-        };
     }
 
 }
