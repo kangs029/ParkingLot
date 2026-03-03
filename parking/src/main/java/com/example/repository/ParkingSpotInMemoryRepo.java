@@ -31,17 +31,20 @@ public class ParkingSpotInMemoryRepo implements ParkingSpotRepo{
     }
 
     private void initializeParkingSpots() {
-        for(int i=0;i<12;i++){
-            ParkingSpot parkingSpot;
-            if(i%4==1){
-                parkingSpot=new ParkingSpot(i, VehicleType.TWO_WHEELER);
-            }else if(i%4==2){
-                parkingSpot=new ParkingSpot(i, VehicleType.FOUR_WHEELER);
-            }else{
-                parkingSpot=new ParkingSpot(i, VehicleType.HEAVY);
-            }
-            save(i, parkingSpot);
+    int id = 0;
+    for (int floor = 1; floor <= 3; floor++) {
+        for (int i = 0; i < 4; i++) {
+            VehicleType type = switch (i) {
+                case 1 -> VehicleType.TWO_WHEELER;
+                case 2 -> VehicleType.FOUR_WHEELER;
+                default -> VehicleType.HEAVY;
+            };
+            int distanceFromEntry = (i + 1) * 10; // dummy values
+            ParkingSpot spot = new ParkingSpot(id, type, floor, distanceFromEntry);
+            save(id, spot);
+            id++;
         }
     }
+}
     
 }
