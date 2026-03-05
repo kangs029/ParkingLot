@@ -41,3 +41,13 @@ This project models a simple parking lot system focused on the **primary functio
 - Payment methods (cash, card, etc.) and payment processing.
 - Persistence to an external database (current implementation is in-memory only).
 
+
+## Two main api to test
+- curl --location --request GET 'http://localhost:8080/api/tickets' \
+--header 'Content-Type: application/json' \
+--data '{
+  "id": 1,
+  "type": "TWO_WHEELER"
+}'
+
+- curl --location 'http://localhost:8080/api/tickets/1/exit'

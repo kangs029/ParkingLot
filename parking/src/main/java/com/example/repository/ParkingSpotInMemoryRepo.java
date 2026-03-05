@@ -5,9 +5,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.stereotype.Repository;
+
 import com.example.model.ParkingSpot;
 import com.example.model.VehicleType;
 
+@Repository
 public class ParkingSpotInMemoryRepo implements ParkingSpotRepo{
     private final Map<Integer,ParkingSpot> parkingSpots=new HashMap<>();
 
